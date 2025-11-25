@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net48</TargetFramework>
+		<OutputType>Library</OutputType>
+
+		<!-- Configs -->
+		<Configurations>
+			Debug;Release;
+			Debug_X2;Debug_X4;Debug_X8;
+			Release_X2;Release_X4;Release_X8
+		</Configurations>
+
+		<!-- Don't want net48 in the output path -->
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+		<!-- Prevent copying referenced DLLs -->
+		<EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+	</PropertyGroup>
+
+	<!-- Paths -->
+	<PropertyGroup>
+		<SHGamePath>C:\Games\Steam\steamapps\common\Sun Haven</SHGamePath>
+		<BepInExPath>$(SHGamePath)\BepInEx\Core</BepInExPath>
+		<SHManagedPath>$(SHGamePath)\Sun Haven_Data\Managed</SHManagedPath>
+	</PropertyGroup>
+	
+	<!-- Debug -->
+	<PropertyGroup Condition="'$(Configuration)'=='Debug'">
+		<DefineConstants>DEBUG;TRACE</DefineConstants>
+		<DebugType>full</DebugType>
+		<Optimize>false</Optimize>
+		<OutputPath>bin\Debug\UniqueBooks</OutputPath>
+		<AssemblyName>UniqueBooks</AssemblyName>
+	</PropertyGroup>
+	
+	<!-- Release -->
+	<PropertyGroup Condition="'$(Configuration)'=='Release'">
+		<DefineConstants>TRACE</DefineConstants>
+		<DebugType>pdbonly</DebugType>
+		<Optimize>true</Optimize>
+		<OutputPath>bin\Release\UniqueBooks</OutputPath>
+		<AssemblyName>UniqueBooks</AssemblyName>
+	</PropertyGroup>
+	
+	<!-- X2 variant -->
+	<PropertyGroup Condition="'$(Configuration)'=='Debug_X2'">
+		<DefineConstants>X2;DEBUG;TRACE</DefineConstants>
+		<DebugType>full</DebugType>
+		<Optimize>false</Optimize>
+		<OutputPath>bin\Debug\UniqueBooks_X2</OutputPath>
+		<AssemblyName>UniqueBooks_X2</AssemblyName>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)'=='Release_X2'">
+		<DefineConstants>X2;TRACE</DefineConstants>
+		<DebugType>pdbonly</DebugType>
+		<Optimize>true</Optimize>
+		<OutputPath>bin\Release\UniqueBooks_X2</OutputPath>
+		<AssemblyName>UniqueBooks_X2</AssemblyName>
+	</PropertyGroup>
+	
+	<!-- X4 variant -->
+	<PropertyGroup Condition="'$(Configuration)'=='Debug_X4'">
+		<DefineConstants>X4;DEBUG;TRACE</DefineConstants>
+		<DebugType>full</DebugType>
+		<Optimize>false</Optimize>
+		<OutputPath>bin\Debug\UniqueBooks_X4</OutputPath>
+		<AssemblyName>UniqueBooks_X4</AssemblyName>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)'=='Release_X4'">
+		<DefineConstants>X4;TRACE</DefineConstants>
+		<DebugType>pdbonly</DebugType>
+		<Optimize>true</Optimize>
+		<OutputPath>bin\Release\UniqueBooks_X4</OutputPath>
+		<AssemblyName>UniqueBooks_X4</AssemblyName>
+	</PropertyGroup>
+	
+	<!-- X8 variant -->
+	<PropertyGroup Condition="'$(Configuration)'=='Debug_X8'">
+		<DefineConstants>X8;DEBUG;TRACE</DefineConstants>
+		<DebugType>full</DebugType>
+		<Optimize>false</Optimize>
+		<OutputPath>bin\Debug\UniqueBooks_X8</OutputPath>
+		<AssemblyName>UniqueBooks_X8</AssemblyName>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)'=='Release_X8'">
+		<DefineConstants>X8;TRACE</DefineConstants>
+		<DebugType>pdbonly</DebugType>
+		<Optimize>true</Optimize>
+		<OutputPath>bin\Release\UniqueBooks_X8</OutputPath>
+		<AssemblyName>UniqueBooks_X8</AssemblyName>
+	</PropertyGroup>
+
+
+	<!-- Build All variants -->
+	<Target Name="BuildAll">
+		<MSBuild Projects="$(MSBuildProjectFile)" Properties="Configuration=Debug" />
+		<MSBuild Projects="$(MSBuildProjectFile)" Properties="Configuration=Release" />
+		<MSBuild Projects="$(MSBuildProjectFile)" Properties="Configuration=Debug_X2" />
+		<MSBuild Projects="$(MSBuildProjectFile)" Properties="Configuration=Release_X2" />
+		<MSBuild Projects="$(MSBuildProjectFile)" Properties="Configuration=Debug_X4" />
+		<MSBuild Projects="$(MSBuildProjectFile)" Properties="Configuration=Release_X4" />
+		<MSBuild Projects="$(MSBuildProjectFile)" Properties="Configuration=Debug_X8" />
+		<MSBuild Projects="$(MSBuildProjectFile)" Properties="Configuration=Release_X8" />
+	</Target>
+
+	
+	
+	<ItemGroup>
+		<!-- System -->
+		<Reference Include="System" />
+		<Reference Include="Microsoft.CSharp" />
+
+		<!-- BepInEx / Harmony -->
+		<Reference Include="0Harmony20">
+			<HintPath>$(BepInExPath)\0Harmony20.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="BepInEx">
+			<HintPath>$(BepInExPath)\BepInEx.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		
+		<!-- Sun Haven-->
+		<Reference Include="Mirror">
+			<HintPath>$(SHManagedPath)\Mirror.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="SunHaven.Core">
+			<HintPath>$(SHManagedPath)\SunHaven.Core.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+
+		<!-- Unity -->
+		<Reference Include="UnityEngine">
+			<HintPath>$(SHManagedPath)\UnityEngine.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.CoreModule">
+			<HintPath>$(SHManagedPath)\UnityEngine.CoreModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.InputLegacyModule">
+			<HintPath>$(SHManagedPath)\UnityEngine.InputLegacyModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+	</ItemGroup>
+</Project>

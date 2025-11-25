@@ -1,0 +1,8 @@
+[Oo]bj/
+bin/
+
+Managed/
+.vs/
+.git/
+*.editorconfig
+*.user
