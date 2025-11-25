@@ -13,7 +13,7 @@ namespace UniqueBooks
     {
         public const string ID = "com.eisen.uniquebooks";
         public const string NAME = "Unique Books";
-        public const string VERSION = "1.0.0";
+        public const string VERSION = "1.0.1";
     }
 
     [BepInPlugin(PluginInformation.ID, PluginInformation.NAME, PluginInformation.VERSION)]
@@ -43,14 +43,14 @@ namespace UniqueBooks
 
             private const float _baseBookDropRate = 0.0025f; // 0.25%
 
-#if X2
-            public static float BookDropRate => _baseBookDropRate * 2;
+#if X1
+            public static float BookDropRate = _baseBookDropRate;
+#elif X2
+            public static float BookDropRate = _baseBookDropRate * 2f;
 #elif X4
-            public static float BookDropRate => _baseBookDropRate * 4;
+            public static float BookDropRate = _baseBookDropRate * 4f;
 #elif X8
-            public static float BookDropRate => _baseBookDropRate * 8;
-#else
-            public static float BookDropRate => _baseBookDropRate;
+            public static float BookDropRate = _baseBookDropRate * 8f;
 #endif
 
             [HarmonyPrefix]

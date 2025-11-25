@@ -27,7 +27,7 @@
 	
 	<!-- Debug -->
 	<PropertyGroup Condition="'$(Configuration)'=='Debug'">
-		<DefineConstants>DEBUG;TRACE</DefineConstants>
+		<DefineConstants>X1;DEBUG;TRACE</DefineConstants>
 		<DebugType>full</DebugType>
 		<Optimize>false</Optimize>
 		<OutputPath>bin\Debug\UniqueBooks</OutputPath>
@@ -36,7 +36,7 @@
 	
 	<!-- Release -->
 	<PropertyGroup Condition="'$(Configuration)'=='Release'">
-		<DefineConstants>TRACE</DefineConstants>
+		<DefineConstants>X1;TRACE</DefineConstants>
 		<DebugType>pdbonly</DebugType>
 		<Optimize>true</Optimize>
 		<OutputPath>bin\Release\UniqueBooks</OutputPath>
